@@ -65,7 +65,10 @@ async function checkExtremeLocales(page, failures) {
   let openedDialog = false;
   if (!(await select.isVisible().catch(() => false))) {
     const helpBtn = page.locator('#help');
-    if (await helpBtn.count() && await helpBtn.isVisible().catch(() => false)) {
+    if (await helpBtn.count()) {
+      // Wake the auto-hiding header before selecting a language.
+      await page.keyboard.press('Tab');
+      await helpBtn.waitFor({ state: 'visible' });
       await helpBtn.click();
       openedDialog = true;
     } else {
