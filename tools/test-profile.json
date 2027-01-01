@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "docs/HANDOFF.md",
+      "section": "devices",
+      "scope": "支援手機、平板直橫向觸控與桌面滑鼠／鍵盤操作",
+      "reason": "全螢幕佛羅倫斯厚壁玻璃水柱與手工吹製琉璃浮沉子需於雙端直橫向完整呈現頂部橡膠壓膜、水柱放大折射與底座焦散",
+      "version": "R219 r3"
+    },
+    {
+      "id": "florentine-diver-craft",
+      "kind": "approved",
+      "source": "docs/HANDOFF.md",
+      "section": "florentine-diver-craft",
+      "scope": "17 世紀佛羅倫斯硼矽玻璃厚底水柱瓶、黃銅束環天然橡膠壓膜、手工琉璃螺旋尾浮沉子與肉眼可見波以耳定律腹內氣泡壓縮液面",
+      "reason": "忠實呈現帕斯卡原理傳遞水壓、波以耳定律壓縮空氣泡與彎曲螺旋尾管噴流反作用力旋轉的古典流體靜力學工藝之美",
+      "version": "v001"
+    },
+    {
+      "id": "real-backdrop-framing",
+      "kind": "approved",
+      "source": "docs/HANDOFF.md",
+      "section": "real-backdrop-framing",
+      "scope": "問號選單匯入或拖放／貼上實景桌面照片、圓柱水透鏡實景折射放大、黃銅束環環境反射、無縫桌面柔影焦散與調整構圖鎖定",
+      "reason": "讓透明玻璃水柱瓶真實座落於使用者書桌環境並折射後方景物，鎖定後按壓與上下微調水壓零誤觸",
+      "version": "v001"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "squeeze-dive-hover",
+      "name": "按住玻璃水瓶或天然橡膠頂膜並上下拖曳微調水壓，觀察橡膠膜下凹、浮子腹內空氣泡壓縮液面上升、螺旋旋轉下潛、臨界水壓懸停與釋放噴出微氣泡上浮",
+      "sources": [
+        "devices",
+        "florentine-diver-craft"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": [
+            "touch"
+          ],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": {
+            "min": [
+              360,
+              740
+            ],
+            "sample": [
+              390,
+              844
+            ],
+            "max": [
+              430,
+              932
+            ]
+          },
+          "dpr": [
+            1,
+            2
+          ],
+          "minimum": "單指按住瓶身或橡膠頂膜並上下滑動即可平順控制擠壓深度與瓶中懸停，整座水瓶與底座焦散完整不裁切",
+          "fallback": "WebGL 2 不可用時自動降級至 Canvas 2D 玻璃水柱與浮子內氣泡液面繪製並維持相同物理互動",
+          "reason": "手機直握單手擠壓把玩與觀察氣泡液面主力情境"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": [
+            "touch"
+          ],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": {
+            "min": [
+              740,
+              360
+            ],
+            "sample": [
+              844,
+              390
+            ],
+            "max": [
+              1366,
+              1024
+            ]
+          },
+          "dpr": [
+            1,
+            2
+          ],
+          "minimum": "橫向旋轉後鏡頭焦距自動適配，頂部橡膠壓膜至厚玻璃底座全程不裁切",
+          "fallback": "WebGL 2 不可用時自動降級至 Canvas 2D 擬真繪製",
+          "reason": "手機與平板橫放桌面展示情境"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": [
+            "mouse",
+            "keyboard"
+          ],
+          "hardware": [],
+          "orientation": "any",
+          "css": {
+            "min": [
+              640,
+              480
+            ],
+            "sample": [
+              1280,
+              800
+            ],
+            "max": [
+              1920,
+              1080
+            ]
+          },
+          "dpr": [
+            1,
+            2
+          ],
+          "minimum": "滑鼠按住上下拖曳微調水壓或鍵盤按住空白鍵／H／D／C／M 皆可完整操作下潛、臨界懸停、琉璃換色與氣泡音效",
+          "fallback": "WebGL 2 不可用時自動降級至 Canvas 2D 擬真繪製",
+          "reason": "桌面瀏覽器科學觀察與解壓陪伴主力情境"
+        }
+      ]
+    },
+    {
+      "id": "chrome-settings",
+      "name": "喚回沉浸頂列並操作問號彈窗內的按壓潛底示範、臨界水壓懸停、琉璃浮子色澤、實景背景匯入與構圖鎖定、18 語系、分享與離線下載",
+      "sources": [
+        "devices",
+        "florentine-diver-craft",
+        "real-backdrop-framing"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": [
+            "touch"
+          ],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": {
+            "min": [
+              360,
+              740
+            ],
+            "sample": [
+              390,
+              844
+            ],
+            "max": [
+              430,
+              932
+            ]
+          },
+          "dpr": [
+            1,
+            2
+          ],
+          "minimum": "輕點空白背景可喚回或隱藏 48px 頂列，彈窗內所有控制鈕與實景背景區熱區 ≥ 44px 無遮擋且支援 RTL",
+          "fallback": "不支援全螢幕時自動隱藏全螢幕按鈕",
+          "reason": "行動端頂列喚醒與設定可達性驗收（R243/R244）"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": [
+            "mouse",
+            "keyboard"
+          ],
+          "hardware": [],
+          "orientation": "any",
+          "css": {
+            "min": [
+              640,
+              480
+            ],
+            "sample": [
+              1280,
+              800
+            ],
+            "max": [
+              1920,
+              1080
+            ]
+          },
+          "dpr": [
+            1,
+            2
+          ],
+          "minimum": "滑鼠移近頂緣、點擊空白處或按 Tab／?／Esc 均可喚回頂列，關閉彈窗後按空白鍵可直接擠壓下潛不誤開彈窗",
+          "fallback": "剪貼簿受限時分享提供 dialog 內文字複製備援並還原焦點（R259）",
+          "reason": "桌面端鍵鼠無障礙喚醒與設定驗收"
+        }
+      ]
+    }
+  ]
+}

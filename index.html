@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#eae6de">
+  <meta name="description" content="Cartesian Diver — a 17th-century Florentine sealed borosilicate hydrostatic water cylinder with an elastic natural-rubber diaphragm and hand-blown Murano glass diver demonstrating Pascal’s principle and Boyle’s law.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cartesian Diver">
+  <meta property="og:description" content="Cartesian Diver — a 17th-century Florentine sealed borosilicate hydrostatic water cylinder with an elastic natural-rubber diaphragm and hand-blown Murano glass diver demonstrating Pascal’s principle and Boyle’s law.">
+  <title>Cartesian Diver</title>
+  <script>
+    (() => {
+      const titles = {
+        en: 'Cartesian Diver',
+        'zh-TW': '\u7b1b\u5361\u5152\u6d6e\u6c89\u5b50',
+        'zh-CN': '\u7b1b\u5361\u5c14\u6d6e\u6c89\u5b50',
+        ja: '\u6d6e\u6c88\u5b50\uff08\u30c7\u30ab\u30eb\u30c8\u306e\u6f5c\u6c34\u592b\uff09',
+        ko: '\ub370\uce74\ub974\ud2b8 \ubd80\uce68\uc790',
+        es: 'Diablillo de Descartes',
+        pt: 'Ludion de Descartes',
+        fr: 'Ludion de Descartes',
+        de: 'Kartesischer Taucher',
+        it: 'Diavoletto di Cartesio',
+        ru: '\u041a\u0430\u0440\u0442\u0435\u0437\u0438\u0430\u043d\u0441\u043a\u0438\u0439 \u0432\u043e\u0434\u043e\u043b\u0430\u0437',
+        tr: 'Kartezyen Dalg\u0131\u00e7',
+        ar: '\u063a\u0648\u0627\u0635 \u062f\u064a\u0643\u0627\u0631\u062a',
+        hi: '\u0915\u093e\u0930\u094d\u091f\u0947\u0936\u093f\u092f\u0928 \u0917\u094b\u0924\u093e\u0916\u094b\u0930',
+        bn: '\u0995\u09be\u09b0\u09cd\u099f\u09c7\u09b8\u09bf\u09af\u09bc\u09be\u09a8 \u09a1\u09c1\u09ac\u09c1\u09b0\u09bf',
+        id: 'Penyelam Kartesian',
+        vi: 'Th\u1ee3 L\u1eb7n Descartes',
+        th: '\u0e19\u0e31\u0e01\u0e1b\u0e23\u0e30\u0e14\u0e32\u0e19\u0e49\u0e33\u0e04\u0e32\u0e23\u0e4c\u0e17\u0e35\u0e40\u0e0b\u0e35\u0e22\u0e19'
+      };
+      const match = tag => {
+        if (!tag || typeof tag !== 'string') return '';
+        const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
+        if (base === 'zh') {
+          if (parts.includes('hant')) return 'zh-TW';
+          if (parts.includes('hans')) return 'zh-CN';
+          return parts.some(p => p === 'tw' || p === 'hk' || p === 'mo') ? 'zh-TW' : 'zh-CN';
+        }
+        return Object.prototype.hasOwnProperty.call(titles, base) ? base : '';
+      };
+      let code = '';
+      try { code = match(new URLSearchParams(location.search).get('lang')); } catch {}
+      if (!code) {
+        try { code = match(localStorage.getItem('cartesian-diver.language')); } catch {}
+      }
+      if (!code) {
+        try {
+          const primary = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+          code = match(primary);
+        } catch {}
+      }
+      code = code || 'en';
+      document.documentElement.lang = code;
+      document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+      document.documentElement.dataset.bootTitle = titles[code] || titles.en;
+      document.title = titles[code] || titles.en;
+    })();
+  </script>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./real-backdrop.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main id="viewport">
+    <canvas id="stage" role="img" aria-label="Cartesian Diver" aria-describedby="srStageDesc"></canvas>
+    <p id="srStageDesc" class="sr-only" data-text="stageAria">Cartesian Diver sealed hydrostatic borosilicate jar with natural-rubber diaphragm and hand-blown Murano glass diver. Press and hold or drag vertically to modulate water pressure and watch the internal air pocket compress.</p>
+    <header id="chrome">
+      <div class="brand-cluster">
+        <strong id="appTitle" data-text="title">Cartesian Diver</strong>
+        <script>
+          (() => {
+            const t = document.documentElement.dataset.bootTitle;
+            if (t) document.getElementById('appTitle').textContent = t;
+          })();
+        </script>
+        <span class="meta-line" dir="ltr"><small id="version">v001</small> <small class="byline">by TaiOne</small></span>
+      </div>
+      <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+    </header>
+    <noscript>
+      <p class="noscript-card">Cartesian Diver requires JavaScript and WebGL or Canvas to simulate the hydrostatic jar and Murano glass diver.</p>
+    </noscript>
+  </main>
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
+      <div class="dialog-title-wrap">
+        <h2 id="guide" data-text="help">Help</h2>
+        <span class="dialog-meta" dir="ltr"><span id="dialogVersion">v001</span> by TaiOne</span>
+      </div>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+    <div class="control-list">
+      <button id="divePulseBtn" class="control-btn" type="button">
+        <span class="control-lead">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4v11m0 0l-4-4m4 4l4-4"></path>
+            <path d="M6 19.5c2-1.2 4-1.2 6 0s4 1.2 6 0"></path>
+          </svg>
+          <span data-text="divePulseAction">Squeeze dive &amp; surface</span>
+        </span>
+      </button>
+      <button id="hoverBtn" class="control-btn" type="button" aria-pressed="false">
+        <span class="control-lead">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h3.5m7 0H19"></path>
+            <circle cx="12" cy="11.5" r="3.2"></circle>
+            <path d="M12 14.7v3.2"></path>
+          </svg>
+          <span data-text="hoverLabel">Neutral-buoyancy hover</span>
+        </span>
+        <span id="hoverState" class="state-pill" data-text="hoverOff">Free</span>
+      </button>
+      <button id="diverTintBtn" class="control-btn" type="button">
+        <span class="control-lead">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3.5c2.8 3.6 5.2 6.8 5.2 9.8a5.2 5.2 0 0 1-10.4 0c0-3 2.4-6.2 5.2-9.8z"></path>
+            <circle cx="10.4" cy="12.5" r="1.2"></circle>
+          </svg>
+          <span data-text="diverTintLabel">Lampwork glass trim</span>
+        </span>
+        <span id="diverTintState" class="state-pill" data-text="tintCobalt">Cobalt Murano</span>
+      </button>
+      <button id="soundBtn" class="control-btn" type="button" aria-pressed="true">
+        <span class="control-lead">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5L6.5 9H3v6h3.5L11 19V5z"></path>
+            <path id="soundWave1" d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+            <path id="soundWave2" d="M18.5 6a8.5 8.5 0 0 1 0 12"></path>
+            <path id="soundSlash" d="M16 9l5 6M21 9l-5 6" hidden></path>
+          </svg>
+          <span data-text="soundLabel">Diaphragm &amp; bubble audio</span>
+        </span>
+        <span id="soundState" class="state-pill" data-text="soundOn">On</span>
+      </button>
+      <button id="fullscreenBtn" class="control-btn" type="button" hidden>
+        <span class="control-lead">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+          </svg>
+          <span id="fullscreenLabel" data-text="fullscreenEnter">Full screen</span>
+        </span>
+      </button>
+    </div>
+    <div class="lang-row">
+      <label for="language" data-text="language">Language</label>
+      <select id="language" aria-label="Language"></select>
+    </div>
+    <button id="share" type="button" data-text="share">Share</button>
+    <section class="guide-box">
+      <h3 data-text="guideTitle">How to interact</h3>
+      <p data-text="guideBody">Press and hold anywhere on the sealed borosilicate water cylinder or rubber diaphragm cap—or drag vertically while holding—to modulate hydrostatic pressure. By Pascal’s principle and Boyle’s law, water enters the curved glass tail and visibly compresses the trapped air bubble until the Murano diver sinks and pirouettes; hold gentle mid-pressure to hover weightlessly mid-jar. Tap empty background to toggle the top bar. You can also import a real desk photo in Help (or drag and paste an image), then use “Adjust framing” to align position, scale, and depth blur.</p>
+      <p class="guide-note" data-text="audioHint">Keys: Hold Space to squeeze and dive, H toggles neutral-buoyancy hover, D runs a dive cycle, C cycles Murano glass trim, M toggles sound.</p>
+    </section>
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="cartesian-diver.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=cartesian-diver&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+</body>
+</html>
